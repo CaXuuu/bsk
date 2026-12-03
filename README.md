@@ -400,3 +400,14 @@ diff -w word43.txt word43_weryfikacja.txt
 
 echo "48a61ac907f6c012ebed45a3a883e88c6ca943d6e49ce564dbd95031ddaaa1846829a08cd8ebcf338bf2de2327776cc8" > hash5.txt
 hashcat -m 10800 -a 3 hash5.txt ?d?d?d?d?d?d --potfile-disable
+
+
+echo "48a61ac907f6c012ebed45a3a883e88c6ca943d6e49ce564dbd95031ddaaa1846829a08cd8ebcf338bf2de2327776cc8" > hash5.txt
+hashcat -m 10800 -a 3 hash5.txt ?d?d?d?d?d --potfile-disable --quiet
+PIN=$(hashcat -m 10800 -a 3 hash5.txt ?d?d?d?d?d --potfile-disable --quiet | cut -d: -f2)
+curl -X POST "$SERVER/zadanie" -F "id=$ID" -F "zadanie5=$PIN"
+
+PIN=$(hashcat -m 10800 -a 3 hash5.txt ?d?d?d?d?d?d --potfile-disable --quiet | cut -d: -f2)
+echo "Znaleziony PIN: $PIN"
+curl -X PUT "$SERVER/zadanie" -F "id=$ID" -F "zadanie5=$PIN"
+
