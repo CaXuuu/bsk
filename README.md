@@ -398,6 +398,5 @@ diff -w word43.txt word43_weryfikacja.txt
 ```[cite: 5, 6, 7, 8, 9]
 
 
-TARGET="48a61ac907f6c012ebed45a3a883e88c6ca943d6e49ce564dbd95031ddaaa1846829a08cd8ebcf338bf2de2327776cc8"
-
-seq -w 000000 999999 | xargs -P $(nproc) -I {} sh -c 'printf "%s" "$1" | sha384sum | grep -q "^'"$TARGET"'" && echo "PIN: $1"' _ {}
+echo "48a61ac907f6c012ebed45a3a883e88c6ca943d6e49ce564dbd95031ddaaa1846829a08cd8ebcf338bf2de2327776cc8" > hash5.txt
+hashcat -m 10800 -a 3 hash5.txt ?d?d?d?d?d?d --potfile-disable
