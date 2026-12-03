@@ -396,3 +396,8 @@ gpg --decrypt --output word43_weryfikacja.txt word43_clearsigned.asc
 diff -w word43.txt word43_weryfikacja.txt
 # Uwaga: Flaga '-w' ignoruje ewentualny znak nowej linii dopisywany przez GPG przy ekstrakcji tekstu clear-signed.
 ```[cite: 5, 6, 7, 8, 9]
+
+
+TARGET="48a61ac907f6c012ebed45a3a883e88c6ca943d6e49ce564dbd95031ddaaa1846829a08cd8ebcf338bf2de2327776cc8"
+
+seq -w 000000 999999 | xargs -P $(nproc) -I {} sh -c 'printf "%s" "$1" | sha384sum | grep -q "^'"$TARGET"'" && echo "PIN: $1"' _ {}
